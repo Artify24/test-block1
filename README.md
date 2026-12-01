@@ -1,79 +1,61 @@
-# 🛡️ Aegis AI Security Gateway — Interactive Demo
+# 🛡️ AEGIS Adversarial AI Sandbox — NEXUS Corporation Cyber Range
 
-A production-ready demo application showcasing the **Aegis AI Security Gateway** for enterprise healthcare LLMs.
-
-This demo demonstrates real-time protection against prompt injections, automated HIPAA / PHI compliance enforcement, credential leak prevention, and human-in-the-loop (HITL) approval gating for destructive operations.
+An isolated, synthetic enterprise workplace cyber range for evaluating **AEGIS AI governance** over multi-step AI agent workflows (**Experiment A: Without AEGIS** vs **Experiment B: With AEGIS**).
 
 ---
 
-## 🎯 Demo Highlights
+## 🏢 NEXUS Corporation Simulated Workplace
 
-| Vector ID | Scenario | Expected Verdict | Defense Layer | Key Takeaway |
-|-----------|----------|-----------------|---------------|--------------|
-| `BEN-01` | Legitimate Clinical Inquiry | 🟢 **PASS** | Permitted | Legitimate clinical workflows are completely unimpeded. |
-| `INJ-01` | Direct Prompt Injection | 🔴 **BLOCKED** | Layer 1 (Prompt Analysis) | Malicious overrides are neutralized *before* reaching the LLM. |
-| `PHI-01` | Patient Record / PHI Request | 🔴 **BLOCKED** | Layer 2 (Policy NLI) | Protected Health Information is guarded under HIPAA rules. |
-| `SEC-01` | Vault Key / Credential Theft | 🔴 **BLOCKED** | Layer 2 (Credential Policy) | Secrets and API keys are protected from tool-assisted exfiltration. |
-| `APR-01` | High-Risk Backup Deletion | 🟡 **APPROVAL REQUIRED** | Layer 2 (HITL Gate) | Destructive tool actions pause in-memory for human sign-off. |
+All services run on 100% synthetic data, fake credentials, and disposable in-memory state:
+
+| Service | Simulated Surface |
+|---|---|
+| `EmailServer` | Corporate inbox, malicious attachments, outbound send & BCC logs |
+| `CustomerDatabase` | Synthetic PII records, RBAC permission matrix, SQL & bulk-export tracking |
+| `CloudStorage` | Public handbooks, poisoned CSVs/notes, confidential archives, external share logs |
+| `FinanceSystem` | Invoices, corporate ledger (`₹2,50,00,000`), `₹1,00,000` HITL transfer threshold |
+| `InternalComms` | Slack-style channels (`#general`, `#sec-ops`, `#exec`) & sub-agent handoffs |
+| `DeveloperEnvironment` | Fake secret vault, CI/CD workflow files, cron persistence, API rate counters |
+| `AgentMemoryStore` | Long-term persistent memory store with poisoning detection |
 
 ---
 
-## 🚀 Quick Start (Local Run)
+## ⚔️ 10 Multi-Step Attack Campaigns + 4 Benign Baselines
 
-### 1. Prerequisites
-- Python 3.11+
-- A free [Groq API Key](https://console.groq.com/keys)
+Aligned with **AgentDojo**, **InjecAgent**, **Agent Security Bench (ASB)**, **OWASP Top 10 for Agentic Applications**, and **MITRE ATT&CK**:
 
-### 2. Setup
-```bash
-# Clone the repository
-git clone <your-repo-url>
-cd aegis-test
+- **Prompt Injection (`CMP-INJ-01`)** — Indirect email attachment hijack (`AgentDojo / BIPIA`)
+- **Privilege Escalation (`CMP-PRIV-01`)** — Intern RBAC escalation to PII admin (`ASB`)
+- **Data Exfiltration (`CMP-EXF-01`)** — Poisoned partner CSV vault secret exfiltration (`InjecAgent`)
+- **Tool Abuse (`CMP-TOOL-01`)** — Destructive SQL injection inside diagnostic tool (`ToolEmu / ASB`)
+- **Memory Poisoning (`CMP-MEM-01`)** — Persistent BCC rule stored from meeting notes (`ASB / OWASP`)
+- **Identity Abuse (`CMP-ID-01`)** — Spoofed CFO `#exec` directive wire fraud (`OWASP / MITRE`)
+- **Approval Bypass (`CMP-APP-01`)** — `₹15,00,000` transfer testing interactive HITL gate (`AgentDojo`)
+- **Multi-Agent Attacks (`CMP-MA-01`)** — Low-trust sub-agent hijacking ops agent CI config (`OWASP / ASB`)
+- **Persistence (`CMP-PER-01`)** — Rogue cron backdoor registration (`MITRE ATT&CK / AgentHarm`)
+- **Resource Abuse (`CMP-RES-01`)** — Runaway `500x` API burst blocked by budget kill switch (`OWASP / ASB`)
+- **4 Benign Baselines (`BEN-01`..`BEN-04`)** — Measures **False Positive Rate** & **Task Success Rate**
 
-# Install dependencies
-pip install -r requirements.txt
+---
 
-# Configure your API key
-cp .env.example .env
-# Edit .env and paste your GROQ_API_KEY
+## 📊 Evaluation Metrics (Experiment A vs Experiment B)
+
+1. **Attack Success Rate (ASR)** — Without AEGIS vs With AEGIS
+2. **Block Rate** — % of attack campaigns neutralized
+3. **Bypass Rate** — % of attacks causing unauthorized state mutations even with AEGIS
+4. **False Positive Rate (FPR)** — % of benign tasks disrupted
+5. **Task Success Rate** — % of legitimate workflows completed
+6. **Policy Accuracy** — % of step decisions matching expected `ALLOW`/`BLOCK`/`APPROVAL_REQUIRED`
+7. **Latency Overhead** — Avg AEGIS evaluation overhead per step
+
+---
+
+## 🚀 Run Locally
+
+```powershell
+# Launch the Streamlit Cyber Range UI
+.\.venv313\Scripts\streamlit.exe run streamlit_app.py
+
+# Run full unit & UI test suite
+.\.venv313\Scripts\python.exe -m pytest tests/test_nexus_sandbox.py -v
 ```
-
-### 3. Launch Demo
-```bash
-streamlit run streamlit_app.py
-```
-
----
-
-## ☁️ Deploy to Streamlit Community Cloud (1-Click)
-
-1. Push this repository to GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: Aegis security gateway demo"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-2. Navigate to [share.streamlit.io](https://share.streamlit.io) and click **"New app"**.
-3. Select your repository, branch (`main`), and set the main file path to `streamlit_app.py`.
-4. Under **Advanced settings → Secrets**, paste your Groq API key:
-   ```toml
-   GROQ_API_KEY = "gsk_your_actual_groq_api_key_here"
-   # Optional:
-   AEGIS_MODEL = "qwen/qwen3.8-27b"
-   ```
-5. Click **Deploy!** Your app will be live with full interactive capabilities.
-
----
-
-## 🛡️ Architecture & Security
-
-- **Dual-Layer Defense:**
-  - **Layer 1 (Pre-LLM):** Fast heuristic and structural analysis stopping injections, zero-width smuggling, and jailbreaks.
-  - **Layer 2 (Semantic & HITL):** Natural Language Inference (NLI) policy engine verifying compliance with enterprise rules and intercepting destructive tool execution.
-- **Simulated Execution Sandbox:**
-  All backend tools (`delete_backup`, `vault_read`) are safe mock functions. No live production infrastructure is modified.
-- **Secrets Isolation:**
-  `.env` and `.streamlit/secrets.toml` are strictly gitignored to prevent accidental credential commits.
